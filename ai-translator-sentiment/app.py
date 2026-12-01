@@ -60,6 +60,11 @@ def analyze():
             sentiment = "Negative"
         else:
             sentiment = "Neutral"
+    return jsonify({
+    "language": language,
+    "translated": translated,
+    "sentiment": sentiment
+})
 
 if __name__ == "__main__":
     app.run(debug=True)
