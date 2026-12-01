@@ -32,7 +32,7 @@
 <!-- CALL BACKEND API -->
 <script>
 
-    function esc(s) {
+function esc(s) {
   const d = document.createElement("div");
   d.textContent = s;
   return d.innerHTML;
@@ -57,9 +57,9 @@ function analyzeText() {
 
         document.getElementById("output").innerHTML = `
         <div class="clean-output-box">
-            <p><span class="o-label">Original Sentence:</span> ${text}</p>
+            <p><span class="o-label">Original Sentence:</span> ${esc(text)}</p>
             <p><span class="o-label">Language Detected:</span> ${data.language}</p>
-            <p><span class="o-label">Translated:</span> ${data.translated}</p>
+            <p><span class="o-label">Translated:</span> ${esc(data.translated)}</p>
 
             <p><span class="o-label">Sentiment Analysis:</span> 
               <span class="sent-pill ${pill}">
