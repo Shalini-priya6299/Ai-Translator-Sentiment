@@ -41,7 +41,8 @@ def analyze():
     # Translate to English
     try:
         translated = GoogleTranslator(source="auto", target="en").translate(text)
-    except:
+    except Exception as e:
+        print("Translation failed:", e)
         translated = text
 
     # Sentiment analysis
