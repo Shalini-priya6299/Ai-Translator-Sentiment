@@ -45,19 +45,21 @@ def analyze():
         translated = text
 
     # Sentiment analysis
+       # Sentiment: VADER first, my Logistic Regression model as backup
     score = vader.polarity_scores(translated)["compound"]
-    if score > 0:
+    if score >= 0.05:
         sentiment = "Positive"
-    elif score < 0:
+    elif score <= -0.05:
         sentiment = "Negative"
     else:
-        sentiment = "Neutral"
-
-    return jsonify({
-        "language": language,
-        "translated": translated,
-        "sentiment": sentiment
-    })
+        # VADER is unsure -> ask my trained TF-IDF + Logistic Regression model
+        p = model.predict_proba(vectorizer.transform([translated.lower()]))[0][1]
+        if p > 0.70:
+            sentiment = "Positive"
+        elif p < 0.30:
+            sentiment = "Negative"
+        else:
+            sentiment = "Neutral"
 
 if __name__ == "__main__":
     app.run(debug=True)
